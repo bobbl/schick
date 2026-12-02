@@ -123,33 +123,45 @@ procedure PosixNotATTY(FileDesc: number) : number
   .string ''67800000    //    ret
 end
 
+ColouredOutput : number
+
 procedure ColourWhite()
 begin
-  if PosixNotATTY(2) = 0 begin
+  if ColouredOutput <> 0 begin
     PosixWrite(2, ''1B'[1;37m', 7)
   end
 end
 
 procedure ColourBrightRed()
 begin
-  if PosixNotATTY(2) = 0 begin
+  if ColouredOutput <> 0 begin
     PosixWrite(2, ''1B'[1;31m', 7)
   end
 end
 
 procedure ColourBrightGreen()
 begin
-  if PosixNotATTY(2) = 0 begin
+  if ColouredOutput <> 0 begin
     PosixWrite(2, ''1B'[1;32m', 7)
   end
 end
 
 procedure ColourBack()
 begin
-  if PosixNotATTY(2) = 0 begin
+  if ColouredOutput <> 0 begin
     PosixWrite(2, ''1B'[0m', 4)
   end
 end
+
+procedure ColourInit()
+begin
+  if PosixNotATTY(2) = 0 begin
+    ColouredOutput := 1
+  else
+    ColouredOutput := 0
+  end
+end
+
 
 procedure Error(ErrorNo: number) #forward
 
@@ -2061,6 +2073,8 @@ begin
 
   LineBuf       := Buf[BufSize ..]
   DigitBuf16    := Buf[BufSize+1024 ..]
+
+  ColourInit()  // enable coloured output if stdout is a terminal
 
   SymInit()
   NextChar()
