@@ -120,6 +120,7 @@ procedure PosixNotATTY(FileDesc: number) : number
   .string ''9308D001    // li a7, 29            # sys_ioctl
   .string ''73000000    // ecall
   .string ''13010104    // add sp, sp, 64
+  .string ''67800000    //    ret
 end
 
 procedure ColourWhite()
@@ -1137,7 +1138,7 @@ begin
   ErrorCol : number := LineCol - 1
   if Token = tkIdentifier begin
     ErrorCol := ErrorCol - TokenInt
-  else 
+  else
     if Token >= tkKeyword begin
       ErrorCol := ErrorCol - TokenInt
     else

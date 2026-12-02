@@ -110,7 +110,7 @@ build_compiler () {
 compare () {
     echo "Compare"
 
-    #od -Ax -tx1 -v bschick.rv32 > tmp.b.hex
+    #od -Ax -tx1 -v bschick.c.rv32 > tmp.b.hex
 
     "$OBJDUMP_RV32" -b binary -m riscv -D "$1" | tail -n +3 > a.disasm
     "$OBJDUMP_RV32" -b binary -m riscv -D "$2" | tail -n +3 > b.disasm
@@ -225,8 +225,8 @@ do
 
         nightly)
             cd build
-            "$QEMU_RV32" ./bschick.rv32 < ../examples/nschick.sch > nschick.rv32
-            chmod +x nschick.rv32
+            "$QEMU_RV32" ./bschick.c.rv32 < ../examples/nschick.sch > nschick.b.rv32
+            chmod +x nschick.b.rv32
             cd ..
             ;;
 
